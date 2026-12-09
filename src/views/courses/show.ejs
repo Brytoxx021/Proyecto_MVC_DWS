@@ -1,0 +1,41 @@
+<%- include("../partials/head")%>
+
+<div>
+    <div>
+        <h1>Detalle del Curso</h1>
+        <span><%= course.title %></span>
+    </div>
+    <div>
+        <div>Descripción</div>
+        <div><%= course.description %></div>
+    </div>
+    <div>
+        <div>Categoría</div>
+        <div><%= course.category %></div>
+    </div>
+    <div>
+        <div>Fecha de inicio</div>
+        <div><%= course.startDate %></div>
+    </div>
+    <div>
+        <div>Fecha de finalización</div>
+        <div><%= course.endDate %></div>
+    </div>
+
+    <div>
+        <div>Ubicación</div>
+        <div><%= course.location %></div>
+    </div>
+
+    <div>
+        <div>Fecha de creación</div>
+        <div><%= course.createdAt %></div>
+    </div>
+    <div>
+        <div>Fecha de actualización</div>
+        <div><%= course.updatedAt %></div>
+    </div>
+    <a href="/courses">Volver al Listado</a>
+</div>
+
+<%- include("../partials/footer") %>

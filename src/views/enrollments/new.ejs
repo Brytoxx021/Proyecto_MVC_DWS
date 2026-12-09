@@ -1,0 +1,53 @@
+<%- include("../partials/head")%>
+
+<div>
+    <div>
+        <h1>Nuevo curso</h1>
+    </div>
+    <form action="/enrollments" method="POST">
+
+    <div>
+        <div>Curso</div>
+        <div>
+            <select name="courses">
+                <% for(let c of courses) { %>
+                    <option value="<%= c._id %>"><%= c.title.toUpperCase() %></option>
+                <% } %>
+            </select>
+        </div>
+    </div>
+
+    <div>
+        <div>Usuarios</div>
+        <div>
+            <% for(let u of users) { %>
+                <input type="checkbox" value="<%= u._id %>">
+                <label for="<%= u._id %>"><%= u.firstName + " " + u.lastName %></label>
+            <% } %>
+        </div>
+    </div>
+        
+    <div>
+        <label for="status">Categoría del curso:</label>
+        <select name="status">
+        <% for(let s of status){ %>
+            <option value="<%s._id%>" %>><%= s.name%></option>
+        <% }%>
+        </select>
+    </div>
+    
+    <div>
+         <label for="notes">Notas:</label>
+         <textarea type="text" name="notes" placeholder="Escribe las notas" >
+    </div>
+
+
+        <!-- Contenedor para los dos botones alineados -->
+        <div class="button-group">
+            <button type="submit">Guardar</button>
+            <a href="/courses" class="btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<%- include("../partials/footer") %>

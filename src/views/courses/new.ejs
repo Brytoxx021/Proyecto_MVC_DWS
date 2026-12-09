@@ -1,0 +1,58 @@
+<%- include("../partials/head")%>
+
+<div>
+    <div>
+        <h1>Nuevo curso</h1>
+    </div>
+    <form action="/courses" method="POST">
+        <div>
+            <div>Título</div>
+            <div>
+                <input type="text" name="title" placeholder="Título del curso..." required>
+            </div>
+        </div>
+        <div>
+            <div>Descripción</div>
+            <div>
+                <input type="description" name="description" placeholder="Descripción..." required>
+            </div>
+        </div>
+        <div>
+            <div>Categoría</div>
+            <div>
+                <select name="category">
+                    <% for(let c of categories) { %>
+                        <option value="<%= c._id %>"><%= c.name.toUpperCase() %></option>
+                    <% } %>
+                </select>
+            </div>
+        </div>
+        <div>
+            <div>Fecha de inicio</div>
+            <div>
+                <input type="date" name="startDate" required>
+            </div>
+        </div>
+        <div>
+            <div>Fecha de finalización</div>
+            <div>
+                <input type="date" name="endDate" required>
+            </div>
+        </div>
+
+        <div>
+            <div>Ubicación</div>
+            <div>
+                <input type="text" name="location" placeholder="Ubicación..." required>
+            </div>
+        </div>
+
+        <!-- Contenedor para los dos botones alineados -->
+        <div class="button-group">
+            <button type="submit">Guardar</button>
+            <a href="/courses" class="btn-cancel">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+<%- include("../partials/footer") %>
