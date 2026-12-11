@@ -41,7 +41,7 @@ exports.showEditEnrollment = async (req, res) => {
   }
 };
 
-exports.editComment = async (req, res) => {
+exports.editEnrollment = async (req, res) => {
   const { id } = req.params;
   const enrollmentUpdated = await EnrollmentService.update(id, req.body);
   if (enrollmentUpdated) {
@@ -52,7 +52,7 @@ exports.editComment = async (req, res) => {
   }
 };
 
-exports.deleteComment = async (req, res) => {
+exports.deleteEnrollment = async (req, res) => {
   const { id } = req.params;
   const enrollmentDeleted = await EnrollmentService.remove(id);
   if (enrollmentDeleted) {

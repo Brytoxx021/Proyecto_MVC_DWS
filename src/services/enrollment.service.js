@@ -17,7 +17,7 @@ exports.getByCourseId = async (courseId) => await enrollmentModel.find({ courseI
 // UPDATE
 
 exports.update = async (id, data) => {
-  return await enrollmentModel.findByIdAndUpdate(id, datos);
+  return await enrollmentModel.findByIdAndUpdate(id, data);
 };
 
 // DELETE
