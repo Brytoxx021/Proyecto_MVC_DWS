@@ -31,6 +31,8 @@ app.use((req,res,next)=>{
 app.use("/users",userRoutes)
 
 //app get ect...
+
+app.use("/enrollments",enrollmentRoutes)
 app.get("/",(req,res) => {
     res.render("views/users/show.ejs")
 })

@@ -1,3 +1,5 @@
+//require("dotenv").config() //Acceder a .env (variables de entorno)
+//ODM (Object Data Mapper) 
 const mongoose = require("mongoose") //npm i mongoose
 
 exports.conectarMongoDB = async() => {
