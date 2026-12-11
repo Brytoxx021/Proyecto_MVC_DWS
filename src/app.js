@@ -30,7 +30,7 @@ app.use((req,res,next)=>{
 
 //app get ect...
 
-
+app.use("/enrollments",enrollmentRoutes)
 
 
 
