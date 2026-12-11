@@ -1,0 +1,47 @@
+<%- include("../partials/head")%>
+
+<h1>Listado de Cursos</h1>
+
+<a href="/courses/new">+ Nuevo curso</a>
+
+<table>
+    <thead>
+        <tr>                
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Categoría</th>
+            <th>Fecha de inicio</th>
+            <th>Fecha de fin</th>
+            <th>Ubicación</th>
+            <th>Creado</th>
+            <th>Actualizado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% courses.forEach(c => { %>
+            <tr>                    
+                <td><%= c.title %></td>
+                <td><%= c.description %></td>
+                <td><%= c.category %></td>
+                <td><%= c.startDate %></td>
+                <td><%= c.endDate %></td>
+                <td><%= c.location %></td>
+                <td><%= c.createdAt %></td>
+                <td><%= c.updatedAt %></td>
+                <td>
+                    <div class="actions-cell">
+                        <a href="/courses/<%= c._id %>">SHOW</a>
+                        <a href="/courses/<%= c._id %>/edit">EDIT</a>
+                        <form action="/courses/<%= c._id %>?_method=DELETE" method="POST">
+                            <button>DELETE</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+
+<%- include("../partials/footer") %>

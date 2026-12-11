@@ -1,0 +1,51 @@
+<%- include("../partials/head")%>
+<h1>Edita la matrícula de <%= enrollment.userId %> en <%= enrollment.courseId %> </h1>
+
+<form action="/enrollments/<%= enrollment._id%>?_method=PATCH" method="POST">
+    <div>
+    
+        <label for="courseId">Cambia el curso matriculado:</label>
+        <select name="courseId">
+        <% for(let c of courses){ %>
+            <option value="<%c._id%>" <%= c._id.toString() === enrollment.courseId.toString() ? "selected" : ""%>><%= c.title%></option>
+        <% }%>
+        </select>
+    </div>
+
+    <div>
+        <label for="userId">Cambia el usuario que se matricula:</label>
+        <select name="userId">
+        <% for(let u of users){ %>
+            <option value="<%u._id%>" <%= u._id.toString() === enrollment.userId.toString() ? "selected" : ""%>><%= c.title%></option>
+        <% }%>
+        </select>
+    </div>
+     
+    <div>
+        <label for="enrollmentDate">Edita la fecha de matrícula:</label>
+        <input type="datetime-local" name="enrollmentDate" value="<%= enrollment.enrollmentDate %>" required>
+    </div>
+
+
+    <div>
+        <label for="status">Edita la categoría de tu curso:</label>
+        <select name="status">
+        <% for(let s of status){ %>
+            <option value="<%s._id%>" <%= s._id.toString() === enrollment.status._id.toString() ? "selected" : ""%>><%= s.name%></option>
+        <% }%>
+        </select>
+    </div>
+    
+    <div>
+         <label for="notes">Edita las notas:</label>
+         <textarea type="text" name="notes" value="<%= enrollment.notes %>" placeholder="Escribe las notas" >
+    </div>
+
+    <div class="button-group">
+        <button type="submit">Guardar cambios</button>
+        <a href="/enrollments" class="btn-cancel">Cancelar</a>
+    </div>
+</form> 
+
+<%- include("../partials/footer") %>
+

@@ -1,0 +1,49 @@
+<%- include("../partials/head")%>
+
+<h1>Listado de Usuario</h1>
+
+<a href="/users/new">+ Nuevo Usuario</a>
+
+<table>
+    <thead>
+        <tr>                
+            <th>Dni</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>E-mail</th>
+            <th>Teléfono</th>
+            <th>Cumpleaños</th>
+            <th>Creado</th>
+            <th>Actualizado</th>
+            <th>Perfil</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% users.forEach(u => { %>
+            <tr>                    
+                <td><%= u.dni %></td>
+                <td><%= u.firstName %></td>
+                <td><%= u.lastName %></td>
+                <td><%= u.email %></td>
+                <td><%= u.phone %></td>
+                <td><%= u.birthDate %></td>
+                <td><%= u.createdAt %></td>
+                <td><%= u.updatedAt %></td>
+                <td><%= u.profile %></td>
+                <td>
+                    <div class="actions-cell">
+                        <a href="/users/<%= u._id %>">SHOW</a>
+                        <a href="/users/<%= u._id %>/edit">EDIT</a>
+                        <form action="/users/<%= u._id %>?_method=DELETE" method="POST">
+                            <button>DELETE</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+
+<%- include("../partials/footer") %>

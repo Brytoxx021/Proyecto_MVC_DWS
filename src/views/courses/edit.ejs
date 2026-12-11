@@ -1,0 +1,41 @@
+<%- include("../partials/head")%>
+<h1>Edita tu curso <%= course.title%></h1>
+
+<form action="/courses/<%= course._id%>?_method=PATCH" method="POST">
+    <div>
+        <label for="title">Edita el título:</label>
+        <input type="text" value="<%= course.title %>" name="title" placeholder="Escribe el título aquí" required>
+    </div>
+
+    <div>
+        <label for="description">Edita la descripción:</label>
+        <textarea name="description" placeholder="Escribe la descripción aquí" rows="4" required><%=course.description%></textarea>
+    </div>
+
+    <div> <!--Seguramente no vaya -->
+        <label for="category">Edita la categoría de tu curso:</label>
+        <select name="category">
+        <% for(let c of categories){ %>
+            <option value="<%c._id%>" <%= c._id.toString() === course.category._id.toString() ? "selected" : ""%>><%= c.name%></option>
+        <% }%>
+        </select>
+    </div>
+
+    <div>
+        <label for="startDate">Edita la fecha de comienzo:</label>
+        <input type="datetime-local" name="startDate" value="<%= course.startDate %>" required>
+        <label for="endDate">Edita la fecha de finalización:</label>
+        <input type="datetime-local" name="endDate" value="<%= course.endDate %>" required>
+    </div>
+
+    <div>
+         <label for="location">Edita la localización:</label>
+         <input type="text" name="location" value="<%= course.location %>" placeholder="Escribe aquí la nueva ubicación" >
+    </div>
+    <div class="button-group">
+        <button type="submit">Guardar cambios</button>
+        <a href="/courses" class="btn-cancel">Cancelar</a>
+    </div>
+</form> 
+
+<%- include("../partials/footer") %>

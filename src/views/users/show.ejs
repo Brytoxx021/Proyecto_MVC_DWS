@@ -1,0 +1,49 @@
+<%- include("../partials/head")%>
+
+<td><%= u.dni %></td>
+    <td><%= u.email %></td>
+    <td><%= u.phone %></td>
+    <td><%= u.birthDate %></td>
+    <td><%= u.createdAt %></td>
+    <td><%= u.updatedAt %></td>
+    <td><%= u.profile %></td>
+
+<div>
+    <div>
+        <h1>Detalle del usuario</h1>
+        <span><%= user.firstName + " " + user.lastName %></span>
+    </div>
+    <div>
+        <div>Dni:</div>
+        <div><%= user.dni %></div>
+    </div>
+
+    <div>
+        <div>Teléfono:</div>
+        <div><%= user.phone %></div>
+    </div>
+
+   <div>
+        <div>Perfil:</div>
+        <div><%= user.profile %></div>
+    </div>
+
+    <div>
+        <div>Fecha de nacimiento:</div>
+        <div><%= user.birthDate %></div>
+    </div>
+    <div>
+        <div>Fecha de creación:</div>
+        <div><%= user.createdAt %></div>
+    </div>
+    <div>
+        <div>Fecha de actualización:</div>
+        <div><%= user.updatedAt %></div>
+    </div>
+
+ 
+
+    <a href="/users">Volver al Listado</a>
+</div>
+
+<%- include("../partials/footer") %>
