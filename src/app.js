@@ -28,8 +28,12 @@ app.use((req,res,next)=>{
     next()
 })
 
-//app get ect...
+app.use("/users",userRoutes)
 
+//app get ect...
+app.get("/",(req,res) => {
+    res.render("views/users/show.ejs")
+})
 
 
 
