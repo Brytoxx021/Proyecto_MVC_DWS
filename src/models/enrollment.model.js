@@ -1,29 +1,35 @@
 const mongoose = require("mongoose");
 
-const enrollmentSchema = new mongoose.Schema({
-  courseId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "course",
-    required: true,
+const enrollmentSchema = new mongoose.Schema(
+  {
+    courseId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "course",
+      required: true,
+    },
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "user",
+      required: true,
+    },
+    enrollmentDate: {
+      type: Date,
+      required: true,
+    },
+    status: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "status",
+      required: true,
+    },
+    notes: {
+      type: String,
+    },
   },
-  userId: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "user",
-    required: true,
+  {
+    timestamps: true,
+    versionKey: false,
   },
-  enrollmentDate: {
-    type: Date,
-    required: true,
-  },
-  status: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "status",
-    required: true,
-  },
-  notes: {
-    type: String,
-  },
-});
+);
 
 const Enrollment = mongoose.model("enrollment", enrollmentSchema);
 module.exports = Enrollment;
