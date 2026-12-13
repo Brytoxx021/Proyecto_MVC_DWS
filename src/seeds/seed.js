@@ -1,4 +1,6 @@
-require("dotenv").config();
+const path = require("path");
+const mongoose = require("mongoose");
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
 const { conectarMongoDB } = require("../utils/mongodb.config");
 const Course = require("../models/course.model");
 
@@ -43,23 +45,22 @@ const ejecutarSeed = async () => {
         await conectarMongoDB();
         console.log("¡Conexión exitosa!");
 
-        console.log("Vaciando la colección de cursos...");
-        const resultadoDelete = await Course.deleteMany({});
-        console.log(`Se eliminaron ${resultadoDelete.deletedCount} cursos anteriores.`);
-
-        console.log("Insertando nuevos cursos...");
-        const courseInsertados = await Course.insertMany(courseIniciales);
-        console.log(`¡Se insertaron ${courseInsertados.length} cursos correctamente!`);
-
-        console.log("Cursos registrados:", courseInsertados);
+        console.log("Insertando o actualizando cursos...");
+        for (const curso of courseIniciales) {
+            await Course.updateOne(
+                { title: curso.title.toLowerCase() },
+                { $set: curso },
+                { upsert: true, runValidators: true }
+            );
+        }
+        console.log(`Se procesaron ${courseIniciales.length} cursos.`);
 
     } catch (error) {
         console.error("Error durante el proceso de seeding:", error.message);
+        process.exitCode = 1;
     } finally {
-        const mongoose = require("mongoose");
-        await mongoose.connection.close();
+        await mongoose.disconnect();
         console.log("Conexión cerrada.");
-        process.exit(0);
     }
 };
 

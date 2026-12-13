@@ -1,6 +1,8 @@
-require("dotenv").config(); // Carga las variables de entorno desde el archivo .env
-const { conectarMongoDB } = require("../utils/mongodb.config"); // Ajusta la ruta según dónde tengas tu función de conexión
-const Profile = require("../models/user.model"); // Ajusta la ruta a tu modelo de categoría
+const path = require("path");
+const mongoose = require("mongoose");
+require("dotenv").config({ path: path.join(__dirname, "..", ".env") });
+const { conectarMongoDB } = require("../utils/mongodb.config");
+const Profile = require("../models/profile.model");
 
 const profilesIniciales = [
     { nombre: "Administrador" },
@@ -10,32 +12,27 @@ const profilesIniciales = [
 
 const ejecutarSeed = async () => {
     try {
-        // 1. Conectarnos a MongoDB
         console.log("Conectando a MongoDB...");
         await conectarMongoDB();
         console.log("¡Conexión exitosa!");
 
-        // 2. Borrado masivo para vaciar la colección antes de insertar
-        console.log("Vaciando la colección de categorías...");
-        const resultadoDelete = await Profile.deleteMany({}); //DELETE FROM Profiles
-        console.log(`Se eliminaron ${resultadoDelete.deletedCount} categorías anteriores.`);
-
-        // 3. Inserción masiva de los nuevos datos
-        console.log("Insertando nuevas categorías...");
-        const profilesInsertadas = await Profile.insertMany(profilesIniciales);
-        console.log(`¡Se insertaron ${profilesInsertadas.length} categorías correctamente!`);
-
-        // Mostramos las categorías insertadas en consola
-        console.log("Categorías registradas:", profilesInsertadas);
+        console.log("Insertando perfiles que falten...");
+        for (const profile of profilesIniciales) {
+            const nombre = profile.nombre.toLowerCase();
+            await Profile.updateOne(
+                { nombre },
+                { $setOnInsert: { nombre } },
+                { upsert: true, runValidators: true }
+            );
+        }
+        console.log(`Se procesaron ${profilesIniciales.length} perfiles.`);
 
     } catch (error) {
         console.error("Error durante el proceso de seeding:", error.message);
+        process.exitCode = 1;
     } finally {
-        // 4. Cerramos la conexión al terminar
-        const mongoose = require("mongoose");
-        await mongoose.connection.close();
+        await mongoose.disconnect();
         console.log("Conexión cerrada.");
-        process.exit(0);
     }
 };
 

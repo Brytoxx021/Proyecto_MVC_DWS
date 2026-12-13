@@ -1,21 +1,17 @@
-const userModel = require("../models/user.model")
+const userModel = require("../models/user.model");
 
-exports.getAll = async() =>
-    await userModel.find().populate("profile", "nombre")
+exports.getAll = async () =>
+  await userModel.find().populate("profile", "nombre").lean();
 
-exports.getById = async(id) =>
-    await userModel.findById(id).populate("profile", "nombre")
+exports.getById = async (id) =>
+  await userModel.findById(id).populate("profile", "nombre").lean();
 
-exports.create = async(datos) => {
-    const newUser = new userModel(datos)
-    return await newUser.save()
-}
+exports.create = async (data) => {
+  const newUser = new userModel(data);
+  return await newUser.save();
+};
 
-exports.update = async(id, datos) =>
-    await userModel.findByIdAndUpdate(id, datos, {
-        new: true,
-        runValidators: true
-    }).populate("profile", "nombre")
+exports.update = async (id, data) =>
+  await userModel.findByIdAndUpdate(id, data);
 
-exports.remove = async(id) =>
-    await userModel.findByIdAndDelete(id)
+exports.remove = async (id) => await userModel.findByIdAndDelete(id);

@@ -5,36 +5,36 @@ const usersSchema = new mongoose.Schema(
 		//_id --> ID UUID (como la PK) - NO es un String. Es un ObjectId. Se genera automáticamente
 		usuario: {
 			type: String,
-			require: true, //NOT NULL SQL
+			required: true, //NOT NULL SQL
 		},
 		dni: {
 			type: String,
-			require: true,
+			required: true,
 		},
 		firstName: {
 			type: String,
-			require: true,
+			required: true,
 		},
 		lastName: {
 			type: String,
-			require: true,
+			required: true,
 		},
 		email: {
 			type: String,
-			require: true,
+			required: true,
 		},
 		phone: {
 			type: String,
-			require: true,
+			required: true,
 		},
 		birthDate: {
 			type: Date,
-			require: true,
+			required: true,
 		},
 		profile: {
 			type: mongoose.Schema.Types.ObjectId, //type:String
 			ref: "profile", //FK --> necesario para POPULATE
-			require: true,
+			required: true,
 		},
 	},
 	{ 
@@ -44,7 +44,7 @@ const usersSchema = new mongoose.Schema(
 );
 
 //Creamos el MODELO a partir del ESQUEMA MONGOOSE
-const user = mongoose.model("users", usersSchema);
+const user = mongoose.model("user", usersSchema, "users");
 
 //Exportamos para poderlo usar en el SERVICE
 module.exports = user;
