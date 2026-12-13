@@ -42,7 +42,7 @@ const usersSchema = new mongoose.Schema(
 );
 
 //Creamos el MODELO a partir del ESQUEMA MONGOOSE
-const user = mongoose.model("users", usersSchema);
+const user = mongoose.model("users", usersSchema, "users");
 
 //Exportamos para poderlo usar en el SERVICE
 module.exports = user;
