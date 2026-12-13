@@ -30,6 +30,7 @@ app.use((req,res,next)=>{
 
 //app get ect...
 app.use("/users",userRoutes)
+app.use("/courses",courseRoutes)
 app.use("/enrollments",enrollmentRoutes)
 
 app.get("/",(req,res) => {
@@ -45,15 +46,8 @@ app.listen(port, async () => {
     try {
         //Una vez levantado el server, intentamos conectar con MongoDB
         await mongodbConfig.conectarMongoDB()
-            .then(() => {
-                console.log("Conectado con MongoDB!!!")
-            })
-            .catch((err) => {
-                console.log(`Error al conectar con MongoDB. Desc: ${err}`)
-                process.exit(1)
-            })
+        console.log("Conectado con MongoDB!!!")
     } catch (error) {
-        console.log(`Error al iniciar las conexiones de base de datos. Desc: ${error}`)
-        process.exit(1)
+        console.error(`Error al conectar con MongoDB. Desc: ${error}`)
     }
 })

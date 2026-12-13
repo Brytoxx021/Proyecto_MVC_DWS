@@ -14,17 +14,13 @@
         <div>
             <div>Descripción</div>
             <div>
-                <input type="description" name="description" placeholder="Descripción..." required>
+                <textarea name="description" placeholder="Descripción..." rows="4" required></textarea>
             </div>
         </div>
         <div>
             <div>Categoría</div>
             <div>
-                <select name="category">
-                    <% for(let c of categories) { %>
-                        <option value="<%= c._id %>"><%= c.name.toUpperCase() %></option>
-                    <% } %>
-                </select>
+                <input type="text" name="category" placeholder="Categoría..." required>
             </div>
         </div>
         <div>
