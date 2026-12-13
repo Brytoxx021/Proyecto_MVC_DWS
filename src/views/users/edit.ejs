@@ -37,7 +37,7 @@
         <label for="profile">Edita el rol del usuario:</label>
         <select name="profile">
         <% for(let p of profile){ %>
-            <option value="<%= p._id%>" <%= p._id.toString() === user.profile._id.toString() ? "selected" : ""%>><%= p.nombre%></option>
+            <option value="<%= p._id%>" <%= user.profile && p._id.toString() === user.profile._id.toString() ? "selected" : ""%>><%= p.nombre%></option>
         <% }%>
         </select>
     </div>

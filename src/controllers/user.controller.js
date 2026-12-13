@@ -3,9 +3,6 @@ const profileService = require("../services/profile.service");
 
 exports.findAllUsers = async (req, res) => {
   const users = await userService.getAll();
-  users.forEach((user) => {
-    user.profile = user.profile ? user.profile.nombre : "Sin perfil";
-  });
   res.locals.tituloEJS = "Listado";
   res.render("users/index", { users });
 };
@@ -14,7 +11,6 @@ exports.findUserById = async (req, res) => {
   const { id } = req.params;
   const user = await userService.getById(id);
   if (user) {
-    user.profile = user.profile ? user.profile.nombre : "Sin perfil";
     res.locals.tituloEJS = "Detalles";
     res.render("users/show.ejs", { user, u: user });
   } else {

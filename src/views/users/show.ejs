@@ -22,7 +22,7 @@
 
    <div>
         <div>Perfil:</div>
-        <div><%= user.profile.nombre %></div>
+        <div><%= user.profile ? user.profile.nombre : "Sin perfil" %></div>
     </div>
 
     <div>

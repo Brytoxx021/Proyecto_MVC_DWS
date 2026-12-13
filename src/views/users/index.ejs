@@ -21,7 +21,7 @@
                 <td><%= u.dni %></td>
                 <td><%= u.firstName %> <%= u.lastName %></td>
                 <td><%= u.email %></td>
-                <td><%= u.profile.nombre %></td>
+                <td><%= u.profile ? u.profile.nombre : "Sin perfil" %></td>
                 <td>
                     <div class="actions-cell">
                         <a href="/users/<%= u._id %>">SHOW</a>
