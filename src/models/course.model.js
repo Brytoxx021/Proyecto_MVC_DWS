@@ -6,51 +6,37 @@ const courseSchema = new mongoose.Schema({
         type:String,
         required:true,
         lowercase:true,
-        unique:true 
+        unique:true
     },
     description:{
         type:String,
         required:true,
         lowercase:true,
-        unique:false 
+        unique:false
     },
     category:{
         type:String,
         required:true,
         lowercase:true,
-        unique:true 
+        unique:false
     },
     startDate:{
         type:Date,
-        required:true,
-        lowercase:true,
-        unique:false 
+        required:true
     },
     endDate:{
         type:Date,
-        required:true,
-        lowercase:true,
-        unique:false 
+        required:true
     },
     location:{
         type:String,
         required:true,
         lowercase:true,
-        unique:false 
-    },
-    createdAt:{
-        type:Date,
-        required:true,
-        lowercase:true,
-        unique:false 
-    },
-    updatedAt:{
-        type:Date,
-        required:true,
-        lowercase:true,
-        unique:false //No podemos repetir el nombre
+        unique:false
     }
-
+}, {
+    timestamps:true,
+    versionKey:false
 })
 
 const Course = mongoose.model("course",courseSchema)

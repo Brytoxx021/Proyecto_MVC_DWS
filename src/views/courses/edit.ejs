@@ -12,30 +12,26 @@
         <textarea name="description" placeholder="Escribe la descripción aquí" rows="4" required><%=course.description%></textarea>
     </div>
 
-    <div> <!--Seguramente no vaya -->
+    <div>
         <label for="category">Edita la categoría de tu curso:</label>
-        <select name="category">
-        <% for(let c of categories){ %>
-            <option value="<%c._id%>" <%= c._id.toString() === course.category._id.toString() ? "selected" : ""%>><%= c.name%></option>
-        <% }%>
-        </select>
+        <input type="text" name="category" value="<%= course.category %>" placeholder="Escribe aquí la nueva categoría" required>
     </div>
 
     <div>
         <label for="startDate">Edita la fecha de comienzo:</label>
-        <input type="datetime-local" name="startDate" value="<%= course.startDate %>" required>
+        <input type="date" name="startDate" value="<%= course.startDate.toISOString().slice(0, 10) %>" required>
         <label for="endDate">Edita la fecha de finalización:</label>
-        <input type="datetime-local" name="endDate" value="<%= course.endDate %>" required>
+        <input type="date" name="endDate" value="<%= course.endDate.toISOString().slice(0, 10) %>" required>
     </div>
 
     <div>
          <label for="location">Edita la localización:</label>
-         <input type="text" name="location" value="<%= course.location %>" placeholder="Escribe aquí la nueva ubicación" >
+         <input type="text" name="location" value="<%= course.location %>" placeholder="Escribe aquí la nueva ubicación" required>
     </div>
     <div class="button-group">
         <button type="submit">Guardar cambios</button>
         <a href="/courses" class="btn-cancel">Cancelar</a>
     </div>
-</form> 
+</form>
 
 <%- include("../partials/footer") %>
