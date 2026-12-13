@@ -3,29 +3,31 @@
 
 ## 🧑‍🤝‍🧑 Integrantes del grupo
 
-| Nombre completo     | Rol asumido en el grupo (opcional) |
-|---------------------|------------------------------------|
-| Miguel López        | Coordinador del repositorio        |
-| Jero Martínez       | Desarrollo del backend             |
-| Miriam Sánchez      | Vistas EJS y estilos               |
-| Daniel Ruiz         | Conexión con MongoDB y validaciones|
+| Nombre completo        | Rama                       | Rol asumido en el grupo                       |
+|------------------------|----------------------------|------------------------------------------------|
+| Bryton Vera Lorente    | `dev-bryton`               | Coordinador del repositorio                    |
+| Javier Domene          | `dev-javier`               | Backend de inscripciones (_enrollments_)       |
+| Alexis Valdés          | `devAlexis`                | Frontend: vistas EJS, estilos CSS e integración|
+| Francisco Vicent       | `dev-fran`                 | Backend de cursos                              |
 
 ---
 
 ## 🔀 Ramas utilizadas
 
-- master: rama principal
-- devMiguel: rama de desarrollador 1
-- devAna: rama de desarrollador 2
-- devMarcos: rama de desarrollador 3
+- `main`: rama principal
+- `dev-bryton`: rama de Bryton Vera Lorente
+- `dev-javier`: rama de Javier Domene
+- `devAlexis`: rama de Alexis Valdés
+- `dev-fran`: rama de Francisco Vicent
 
 ---
 
 ## 📌 Estrategia de trabajo con Git
 
-- Cada alumno ha trabajado en su propia rama dev...
-- Las revisiones de código las realizaba Miguel (coordinador).
-- Se resolvieron conflictos manualmente en 2 ocasiones, documentadas en los commits.
+- Cada integrante ha trabajado en su propia rama de desarrollo.
+- Las revisiones de código las coordinaba Bryton, como responsable del repositorio.
+- Los cambios se han integrado mediante merge entre las ramas de desarrollo y `main`.
+- Los conflictos encontrados se han resuelto mediante commits de merge.
 
 ---
 
@@ -34,34 +36,33 @@
 Resultado de `git shortlog --summary --numbered --all`:
 
 ```
-X  Bryton Vera
-X  Javier Domene
-X  Alexis Valdés
-X   Francisco Vicent
+7   Bryton 
+6   Javier 
+7   Alexis
+4   Fravn
 ```
 
 ---
 
 ## ✅ Tareas realizadas por cada miembro
 
-- **Bryton Vera**:
+- **Bryton Vera Lorente**:
   - Creó la estructura base del proyecto.
-  - Realizó la estructura HTML.
-  - Documentó código.
+  - Coordinó el repositorio y las integraciones.
+  - Implementó el CRUD completo de usuarios.
 
 - **Javier Domene**:
-  - Creó la hoja de estilos CSS.
-  - Colaboró con el archivo JS.
+  - Implementó toda la parte backend relacionada con inscripciones (_enrollments_).
+  - Desarrolló los modelos, servicios, controladores y rutas de enrollments.
 
 - **Alexis Valdés**:
-  - Creó el archivo JS.
-  - Añadió estilos con CSS.
-  - Se encargó de la navegación básica.
+  - Desarrolló el frontend con vistas EJS.
+  - Añadió los estilos CSS.
+  - Integró las vistas y verificó que las distintas partes del proyecto funcionaran correctamente.
 
 - **Francisco Vicent**:
-  - Creó el archivo JS.
-  - Añadió estilos con CSS.
-  - Se encargó de la navegación básica.
+  - Implementó toda la parte backend relacionada con cursos.
+  - Desarrolló los modelos, servicios, controladores y rutas de courses.
 
 ---
 
@@ -83,6 +84,6 @@ X   Francisco Vicent
 
 ## 📅 Fechas clave
 
-- Inicio del proyecto: 10/09/2025
-- Primer merge a develop: 14/09/2025
-- Finalización: 20/09/2025
+- Inicio del proyecto: 18/11/2026
+- Trabajo más reciente registrado: 13/12/2026
+- Finalización: 13/12/2026
