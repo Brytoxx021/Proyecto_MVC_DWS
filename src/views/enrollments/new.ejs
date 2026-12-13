@@ -4,14 +4,14 @@
     <div>
         <h1>Nueva matrícula</h1>
     </div>
-    <form action="/enrollments" method="POST">
+    <form class="form-card" action="/enrollments" method="POST">
 
     <div>
         <div>Curso</div>
         <div>
-            <select name="courses">
+            <select name="courseId">
                 <% for(let c of courses) { %>
-                    <option value="<%= c._id %>"><%= c.title.toUpperCase() %></option>
+                    <option value="<%= c._id %>"><%= c.title %></option>
                 <% } %>
             </select>
         </div>
@@ -20,32 +20,38 @@
     <div>
         <div>Usuarios</div>
         <div>
-            <% for(let u of users) { %>
-                <input type="checkbox" value="<%= u._id %>">
-                <label for="<%= u._id %>"><%= u.firstName + " " + u.lastName %></label>
-            <% } %>
+            <select name="userId">
+                <% for(let u of users) { %>
+                    <option value="<%= u._id %>"><%= u.firstName + " " + u.lastName %></option>
+                <% } %>
+            </select>
         </div>
     </div>
         
     <div>
-        <label for="status">Categoría del curso:</label>
+        <label for="enrollmentDate">Fecha de matrícula:</label>
+        <input type="date" name="enrollmentDate" required>
+    </div>
+
+    <div>
+        <label for="status">Estado de la matrícula:</label>
         <select name="status">
         <% for(let s of status){ %>
-            <option value="<%s._id%>" %>><%= s.name%></option>
+            <option value="<%= s._id%>"><%= s.name%></option>
         <% }%>
         </select>
     </div>
     
     <div>
-         <label for="notes">Notas:</label>
-         <textarea type="text" name="notes" placeholder="Escribe las notas" >
+         <label for="notes">Observaciones:</label>
+         <textarea type="text" name="notes" placeholder="Escribe tus observaciones" > </textarea>
     </div>
 
 
         <!-- Contenedor para los dos botones alineados -->
         <div class="button-group">
             <button type="submit">Guardar</button>
-            <a href="/courses" class="btn-cancel">Cancelar</a>
+            <a href="/enrollments" class="btn-cancel">Cancelar</a>
         </div>
     </form>
 </div>

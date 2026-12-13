@@ -2,29 +2,26 @@
 
 <h1>Listado de Matrículas</h1>
 
-<a href="/enrollments/new">+ Nueva Matrícula</a>
+<a class="btn btn-primary page-action" href="/enrollments/new">+ Nueva Matrícula</a>
 
+<div class="table-wrap">
 <table>
     <thead>
         <tr>                
             <th>Curso</th>
-            <th>Alumnos</th>
-            <th>Categoría</th>
+            <th>Estudiante</th>
             <th>Fecha de matriculación</th>
             <th>Estado</th>
-            <th>Nota</th>
             <th>Acciones</th>
         </tr>
     </thead>
     <tbody>
         <% enrollments.forEach(e => { %>
             <tr>                    
-                <td><%= e.courseId %></td>
-                <td><%= e.userId %></td>
-                <td><%= e.category %></td>
-                <td><%= e.enrollmentDate %></td>
-                <td><%= e.status %></td>
-                <td><%= e.notes %></td>
+                <td><%= e.courseId.title %></td>
+                <td><%= e.userId.firstName %> <%= e.userId.lastName %></td>
+                <td><%= e.enrollmentDate.toLocaleDateString("es-ES") %></td>
+                <td><%= e.status.name %></td>
                 <td>
                     <div class="actions-cell">
                         <a href="/enrollments/<%= e._id %>/edit">EDIT</a>
@@ -37,6 +34,7 @@
         <% }) %>
     </tbody>
 </table>
+</div>
 
 
 <%- include("../partials/footer") %>

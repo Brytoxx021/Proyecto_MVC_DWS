@@ -1,20 +1,16 @@
 <%- include("../partials/head")%>
 
-<h1>Listado de Usuario</h1>
+<h1>Listado de usuarios</h1>
 
-<a href="/users/new">+ Nuevo Usuario</a>
+<a class="btn btn-primary page-action" href="/users/new">+ Nuevo Usuario</a>
 
+<div class="table-wrap">
 <table>
     <thead>
         <tr>                
             <th>Dni</th>
             <th>Nombre</th>
-            <th>Apellidos</th>
             <th>E-mail</th>
-            <th>Teléfono</th>
-            <th>Cumpleaños</th>
-            <th>Creado</th>
-            <th>Actualizado</th>
             <th>Perfil</th>
             <th>Acciones</th>
         </tr>
@@ -23,14 +19,9 @@
         <% users.forEach(u => { %>
             <tr>                    
                 <td><%= u.dni %></td>
-                <td><%= u.firstName %></td>
-                <td><%= u.lastName %></td>
+                <td><%= u.firstName %> <%= u.lastName %></td>
                 <td><%= u.email %></td>
-                <td><%= u.phone %></td>
-                <td><%= u.birthDate %></td>
-                <td><%= u.createdAt %></td>
-                <td><%= u.updatedAt %></td>
-                <td><%= u.profile %></td>
+                <td><%= u.profile.nombre %></td>
                 <td>
                     <div class="actions-cell">
                         <a href="/users/<%= u._id %>">SHOW</a>
@@ -44,6 +35,7 @@
         <% }) %>
     </tbody>
 </table>
+</div>
 
 
 <%- include("../partials/footer") %>

@@ -1,21 +1,18 @@
 <%- include("../partials/head")%>
 
-<td><%= u.dni %></td>
-    <td><%= u.email %></td>
-    <td><%= u.phone %></td>
-    <td><%= u.birthDate %></td>
-    <td><%= u.createdAt %></td>
-    <td><%= u.updatedAt %></td>
-    <td><%= u.profile %></td>
-
-<div>
+<div class="detail-card">
     <div>
         <h1>Detalle del usuario</h1>
         <span><%= user.firstName + " " + user.lastName %></span>
     </div>
     <div>
-        <div>Dni:</div>
+        <div>DNI:</div>
         <div><%= user.dni %></div>
+    </div>
+
+    <div>
+        <div>Correo electrónico:</div>
+        <div><%= user.email %></div>
     </div>
 
     <div>
@@ -25,20 +22,20 @@
 
    <div>
         <div>Perfil:</div>
-        <div><%= user.profile %></div>
+        <div><%= user.profile.nombre %></div>
     </div>
 
     <div>
         <div>Fecha de nacimiento:</div>
-        <div><%= user.birthDate %></div>
+        <div><%= user.birthDate.toLocaleDateString("es-ES") %></div>
     </div>
     <div>
         <div>Fecha de creación:</div>
-        <div><%= user.createdAt %></div>
+        <div><%= user.createdAt.toLocaleString("es-ES") %></div>
     </div>
     <div>
         <div>Fecha de actualización:</div>
-        <div><%= user.updatedAt %></div>
+        <div><%= user.updatedAt.toLocaleString("es-ES") %></div>
     </div>
 
  

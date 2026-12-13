@@ -29,15 +29,20 @@ app.use((req,res,next)=>{
 })
 
 //app get ect...
-
+app.use("/users",userRoutes)
 app.use("/courses",courseRoutes)
 app.use("/enrollments",enrollmentRoutes)
+
+//app.get("/",(req,res) => {
+//    res.render("views/users/show.ejs")
+//})
+app.get("/", (req, res) => res.redirect("/courses"));
 
 
 
 //Levantar el server
 app.listen(port, async () => {
-    console.log(`${process.env.API_MENSAJE || "Servidor escuchando en el puerto "}${port}`)
+    console.log(`Servidor abierto en: ${process.env.API_MENSAJE || "Servidor escuchando en el puerto "}${port}`)
     try {
         //Una vez levantado el server, intentamos conectar con MongoDB
         await mongodbConfig.conectarMongoDB()

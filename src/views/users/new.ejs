@@ -2,7 +2,7 @@
 
 <h1>Crea un nuevo usuario</h1>
 
-<form action="/users/" method="POST">
+<form class="form-card" action="/users/" method="POST">
     <div>
         <label for="dni">Dni:</label>
         <input type="text" name="dni" placeholder="Escribe el dni aquí" required>
@@ -27,14 +27,14 @@
 
     <div>
         <label for="birthDate">Fecha de nacimiento:</label>
-        <input type="datetime-local" name="birthDate" required>
+        <input type="date" name="birthDate" required>
     </div>
 
     <div> <!--Seguramente no vaya -->
         <label for="profile">Rol del usuario:</label>
         <select name="profile">
         <% for(let p of profile){ %>
-            <option value="<%p._id%>" %>><%= p.name%></option>
+            <option value="<%= p._id%>"><%= p.nombre%></option>
         <% }%>
         </select>
     </div>

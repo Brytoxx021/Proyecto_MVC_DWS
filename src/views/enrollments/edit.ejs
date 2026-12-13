@@ -1,13 +1,13 @@
 <%- include("../partials/head")%>
-<h1>Edita la matrícula de <%= enrollment.userId %> en <%= enrollment.courseId %> </h1>
+<h1>Edita la matrícula de <%= enrollment.userId.firstName %> <%= enrollment.userId.lastName %>  en <%= enrollment.courseId.title %> </h1>
 
-<form action="/enrollments/<%= enrollment._id%>?_method=PATCH" method="POST">
+<form class="form-card" action="/enrollments/<%= enrollment._id%>?_method=PATCH" method="POST">
     <div>
     
         <label for="courseId">Cambia el curso matriculado:</label>
         <select name="courseId">
         <% for(let c of courses){ %>
-            <option value="<%c._id%>" <%= c._id.toString() === enrollment.courseId.toString() ? "selected" : ""%>><%= c.title%></option>
+            <option value="<%= c._id%>" <%= c._id.toString() === enrollment.courseId._id.toString() ? "selected" : ""%>><%= c.title%></option>
         <% }%>
         </select>
     </div>
@@ -16,29 +16,29 @@
         <label for="userId">Cambia el usuario que se matricula:</label>
         <select name="userId">
         <% for(let u of users){ %>
-            <option value="<%u._id%>" <%= u._id.toString() === enrollment.userId.toString() ? "selected" : ""%>><%= c.title%></option>
+            <option value="<%= u._id%>" <%= u._id.toString() === enrollment.userId._id.toString() ? "selected" : ""%>><%= u.firstName %> <%= u.lastName %></option>
         <% }%>
         </select>
     </div>
      
     <div>
         <label for="enrollmentDate">Edita la fecha de matrícula:</label>
-        <input type="datetime-local" name="enrollmentDate" value="<%= enrollment.enrollmentDate %>" required>
+        <input type="date" name="enrollmentDate" value="<%= enrollment.enrollmentDate.toISOString().slice(0, 10) %>" required>
     </div>
 
 
     <div>
-        <label for="status">Edita la categoría de tu curso:</label>
+        <label for="status">Edita el estado de la matrícula:</label>
         <select name="status">
         <% for(let s of status){ %>
-            <option value="<%s._id%>" <%= s._id.toString() === enrollment.status._id.toString() ? "selected" : ""%>><%= s.name%></option>
+            <option value="<%= s._id%>" <%= s._id.toString() === enrollment.status._id.toString() ? "selected" : ""%>><%= s.name%></option>
         <% }%>
         </select>
     </div>
     
     <div>
-         <label for="notes">Edita las notas:</label>
-         <textarea type="text" name="notes" value="<%= enrollment.notes %>" placeholder="Escribe las notas" >
+         <label for="notes">Edita las observaciones:</label>
+         <textarea type="text" name="notes" placeholder="Escribe las observaciones" > <%= enrollment.notes %></textarea>
     </div>
 
     <div class="button-group">

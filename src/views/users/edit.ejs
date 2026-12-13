@@ -1,11 +1,11 @@
 <%- include("../partials/head")%>
-<h1>Edita el usuario <%= user.name%></h1>
+<h1>Edita el usuario <%= user.firstName %> <%= user.lastName %></h1>
 
 
 
 
 
-<form action="/users/<%= user._id%>?_method=PATCH" method="POST">
+<form class="form-card" action="/users/<%= user._id%>?_method=PATCH" method="POST">
     <div>
         <label for="dni">Edita el dni:</label>
         <input type="text" value="<%= user.dni %>" name="dni" placeholder="Escribe el dni aquí" required>
@@ -30,14 +30,14 @@
 
     <div>
         <label for="birthDate">Edita la fecha de nacimiento:</label>
-        <input type="datetime-local" name="birthDate" value="<%= user.birthDate %>" required>
+        <input type="date" name="birthDate" value="<%= user.birthDate.toISOString().slice(0, 10) %>" required> <!-- toISOString() es necesario para pasar de Date a YYYY-MM-DD -->
     </div>
 
     <div> <!--Seguramente no vaya -->
         <label for="profile">Edita el rol del usuario:</label>
         <select name="profile">
         <% for(let p of profile){ %>
-            <option value="<%p._id%>" <%= p._id.toString() === user.profile._id.toString() ? "selected" : ""%>><%= p.name%></option>
+            <option value="<%= p._id%>" <%= p._id.toString() === user.profile._id.toString() ? "selected" : ""%>><%= p.nombre%></option>
         <% }%>
         </select>
     </div>

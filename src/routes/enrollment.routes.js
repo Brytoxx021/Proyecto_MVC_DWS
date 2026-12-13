@@ -10,7 +10,7 @@ router.post("/", enrollmentController.createEnrollment);
 
 router.get("/:id/edit", enrollmentController.showEditEnrollment);
 
-router.get("/:id", enrollmentController.findEnrollmentById);
+// router.get("/:id", enrollmentController.findEnrollmentById);
 
 router.patch("/:id", enrollmentController.editEnrollment);
 

@@ -1,7 +1,7 @@
 <%- include("../partials/head")%>
 <h1>Edita tu curso <%= course.title%></h1>
 
-<form action="/courses/<%= course._id%>?_method=PATCH" method="POST">
+<form class="form-card" action="/courses/<%= course._id%>?_method=PATCH" method="POST">
     <div>
         <label for="title">Edita el título:</label>
         <input type="text" value="<%= course.title %>" name="title" placeholder="Escribe el título aquí" required>

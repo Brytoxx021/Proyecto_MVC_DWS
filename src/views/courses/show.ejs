@@ -1,6 +1,6 @@
 <%- include("../partials/head")%>
 
-<div>
+<div class="detail-card">
     <div>
         <h1>Detalle del Curso</h1>
         <span><%= course.title %></span>
@@ -15,11 +15,11 @@
     </div>
     <div>
         <div>Fecha de inicio</div>
-        <div><%= course.startDate %></div>
+        <div><%= course.startDate.toLocaleDateString("es-ES") %></div>
     </div>
     <div>
         <div>Fecha de finalización</div>
-        <div><%= course.endDate %></div>
+        <div><%= course.endDate.toLocaleDateString("es-ES") %></div>
     </div>
 
     <div>
@@ -29,11 +29,11 @@
 
     <div>
         <div>Fecha de creación</div>
-        <div><%= course.createdAt %></div>
+        <div><%= course.createdAt.toLocaleString("es-ES") %></div>
     </div>
     <div>
         <div>Fecha de actualización</div>
-        <div><%= course.updatedAt %></div>
+        <div><%= course.updatedAt.toLocaleString("es-ES") %></div>
     </div>
     <a href="/courses">Volver al Listado</a>
 </div>

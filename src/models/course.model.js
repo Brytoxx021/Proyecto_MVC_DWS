@@ -5,19 +5,16 @@ const courseSchema = new mongoose.Schema({
     title:{
         type:String,
         required:true,
-        lowercase:true,
         unique:true
     },
     description:{
         type:String,
         required:true,
-        lowercase:true,
         unique:false
     },
     category:{
         type:String,
         required:true,
-        lowercase:true,
         unique:false
     },
     startDate:{
@@ -31,7 +28,6 @@ const courseSchema = new mongoose.Schema({
     location:{
         type:String,
         required:true,
-        lowercase:true,
         unique:false
     }
 }, {
